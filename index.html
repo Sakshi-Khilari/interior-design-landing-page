@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- bootstrap cdn -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- CSS stylesheet -->
+  <link rel="stylesheet" href="assets/CSS/style.css">
+
+  <!-- media query -->
+  <link rel="stylesheet" href="assets/CSS/media.css">
+  <!-- font-awesome cdn -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- google fonts cdn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+    rel="stylesheet">
+
+    <!-- script cdn -->
+     <link rel="stylesheet" href="assets/js/script.js">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+
+      <!-- Toggle Button (LEFT on mobile) -->
+      <button class="navbar-toggler order-1 order-lg-2" type="button" data-bs-toggle="offcanvas"
+        data-bs-target="#mobileMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Logo (RIGHT on mobile) -->
+      <a class="navbar-brand order-2 order-lg-1 ms-auto ms-lg-0" href="#">
+        <img src="assets/images/studio7-logo.png" alt="Studio 7 Interior" height="55">
+      </a>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse order-3 order-lg-3">
+        <ul class="navbar-nav ms-lg-auto gap-lg-3">
+
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Portfolio
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Residential</a></li>
+              <li><a class="dropdown-item" href="#">Commercial</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#">How It Works</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Explore
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Blog</a></li>
+              <li><a class="dropdown-item" href="#">Gallery</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+
+
+    </div>
+  </nav>
+  <!-- Navbar Complete Here -->
+
+  <!-- OFFCANVAS  Start-->
+  <div class="offcanvas offcanvas-start custom-offcanvas" tabindex="-1" id="mobileMenu">
+
+    <!-- MAIN MENU -->
+    <div class="offcanvas-screen active" id="menu-main">
+
+      <div class="offcanvas-header border-bottom">
+        <h6 class="text-white m-0">MENU</h6>
+        <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+
+      <ul class="menu-list">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+
+        <li>
+          <a href="#" onclick="openScreen('menu-portfolio')">
+            Portfolio
+            <span class="menu-right">
+              <span class="badge">2</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
+          </a>
+        </li>
+
+        <li><a href="#">How It Works</a></li>
+
+        <li>
+          <a href="#" onclick="openScreen('menu-explore')">
+            Explore
+            <span class="menu-right">
+              <span class="badge">2</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
+          </a>
+        </li>
+
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+
+
+    <!-- PORTFOLIO -->
+    <div class="offcanvas-screen" id="menu-portfolio">
+      <div class="offcanvas-header border-bottom">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h6 class="text-white m-0 mx-auto">PORTFOLIO</h6>
+      </div>
+
+      <ul class="menu-list">
+        <li><a href="#">Residential Projects</a></li>
+        <li><a href="#">Commercial Projects</a></li>
+      </ul>
+    </div>
+
+    <!-- EXPLORE -->
+    <div class="offcanvas-screen" id="menu-explore">
+      <div class="offcanvas-header border-bottom">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h6 class="text-white m-0 mx-auto">EXPLORE</h6>
+      </div>
+
+      <ul class="menu-list">
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+
+  <!--  Offcanvas Complete Here -->
+
+  <!--  Hero Section Start-->
+
+  <div class="container-fluid hero-section">
+
+    <!-- floating images -->
+    <div class="child">
+      <img src="assets/images/floatinglamp-2-2.png" class="img-1">
+      <img src="assets/images/floatinglamp-2-2.png" class="img-2">
+      <img src="assets/images/floatinglamp-2-2.png" class="img-3">
+    </div>
+
+    <div class="right-img">
+      <img src="assets/images/floating-lamps-right.png">
+    </div>
+
+    <div class="container">
+      <h1>Studio 7 Interiors</h1>
+      <p>Immerse yourself in the art of interior design. Where creativity meets <br> functionality, and spaces
+        become stories.</p>
+      <div class="btn-group-custom">
+        <button class="btn-1">Our Portfolio</button>
+        <button class="btn-2">Contact Us</button>
+      </div>
+    </div>
+    <div class="pots-img">
+      <img src="assets/images/potted-plants.png" alt="plants">
+    </div>
+  </div>
+
+  <!-- Hero Section Complete Here -->
+
+  <!-- Recent Works -->
+
+  <section class="recent-works py-90">
+    <div class="container">
+
+      <div class="section-title mb-4">
+
+        <!-- Left red bar -->
+        <div class="title-bar"></div>
+
+        <!-- Text -->
+        <div class="title-text">
+          <span class="small-title">RECENT</span>
+          <h2>WORKS</h2>
+        </div>
+
+      </div>
+
+      <!-- Carousel -->
+      <div id="recentWorksCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work1.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>2 Bed | 2 Bath</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work2.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>3 Bed | 3 Bath</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work3.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>3 Bed | 2 Bath</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work4.png" alt="">
+                  <div class="work-info">
+                    <h5>Commercial</h5>
+                    <p>3 Cabins</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work3.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>3 Bed | 2 Bath</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work4.png" alt="">
+                  <div class="work-info">
+                    <h5>Commercial</h5>
+                    <p>3 Cabins</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work1.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>2 Bed | 2 Bath</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="work-card">
+                  <img src="assets/images/work2.png" alt="">
+                  <div class="work-info">
+                    <h5>Residential</h5>
+                    <p>3 Bed | 3 Bath</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Button Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#recentWorksCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#recentWorksCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+
+
+
+
+    </div>
+  </section>
+
+  <!-- Recent Works End Here-->
+
+
+  <!-- Why choose Us Section Start -->
+
+  <section class="why-choose-us">
+    <img src="assets/images/why-choose-us-img.png" alt="Why choose us" class="img-fluid w-100 why-choose-img">
+
+    <div class="container text-center position-absolute top-50 start-50 translate-middle">
+      <h2>Why Choose Us</h2>
+      <p>We offer perfect interior services</p>
+    </div>
+  </section>
+
+  <!-- Why choose Us Section end -->
+  <!-- Cards -->
+  <section class="why-choose-cards">
+    <div class="container">
+      <div class="row g-0 shadow-lg">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="wc-card">
+            <div class="wc-card-inner">
+              <img src="assets/images/icon-home.png" alt="">
+              <h5>Interior for Home</h5>
+              <p>
+                Choose Studio 7 Interiors for an unparalleled blend of creativity,
+                professionalism, and commitment to bringing your vision to life.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="wc-card">
+            <div class="wc-card-inner">
+              <img src="assets/images/icon-designers.png" alt="">
+              <h5>Expert Designers</h5>
+              <p>
+                Our professional team combines expertise with passion, ensuring
+                your project is executed with precision and excellence.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="wc-card">
+            <div class="wc-card-inner">
+              <img src="assets/images/icon-ideas.svg" alt="">
+              <h5>Creative Ideas</h5>
+              <p>
+                We redefine creative boundaries, turning your spaces into
+                unique expressions of style and innovation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="wc-card">
+            <div class="wc-card-inner">
+              <img src="assets/images/budget.png" alt="">
+              <h5>Budget Plans</h5>
+              <p>
+                We meticulously plan and design your decor to fit your budget,
+                ensuring you achieve the home you’ve always wanted.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Why choose Us Section cards end here -->
+
+  <!-- Latest Projects section strat here -->
+
+  <section class="latest-projects">
+    <div class="container">
+
+      <!-- Section Title -->
+      <div class="section-title mb-4">
+        <div class="title-bar"></div>
+        <div class="title-text">
+          <span class="small-title">Latest</span>
+          <h2>Projects</h2>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-pills justify-content-center mb-4 project-tabs" id="projectTabs">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#all">Show All</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#residential">Residential</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#commercial">Commercial</button>
+        </li>
+      </ul>
+
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+
+        <!-- Show All -->
+        <div class="tab-pane fade show active" id="all">
+          <div class="row g-4">
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/show-img-1.png" class="img-fluid">
+                <div class="overlay-text">
+                  <h5>COMMERCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/show-img-2.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>RESIDENCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/show-img-3.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>RESIDENCIAL, MUMBAI</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Residential -->
+        <div class="tab-pane fade" id="residential">
+          <div class="row g-4">
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/residencial-img-1.png" class="img-fluid">
+                <div class="overlay-text">
+                  <h5>RESIDENCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/residencial-img-2.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>RESIDENCIAL, MUMBAI</h5>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/residencial-img-3.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>RESIDENCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commercial -->
+        <div class="tab-pane fade" id="commercial">
+          <div class="row g-4">
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/commercial-img-1.png" class="img-fluid">
+                <div class="overlay-text">
+                  <h5>COMMERCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/commercial-img-2.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>COMMERCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="project-card diagonal-radius">
+                <img src="assets/images/commercial-img-3.png" class="img-fluid ">
+                <div class="overlay-text">
+                  <h5>COMMERCIAL, PUNE</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Latest Projects section end here -->
+
+  <!-- happy-customers section start -->
+  <section class="happy-customers">
+    <div class="container">
+      <!-- Section Title -->
+      <div class="section-title mb-4">
+        <div class="title-bar"></div>
+        <div class="title-text">
+          <span class="small-title">Happy</span>
+          <h2>Customers</h2>
+        </div>
+      </div>
+
+      <!-- Carousel -->
+      <div id="hcCarousel" class="carousel slide hc-carousel  d-none d-md-block " data-bs-ride="carousel">
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#hcCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#hcCarousel" data-bs-slide-to="1"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row g-4 text-center">
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Ajinkya Bhosale</h5>
+                  <p class="location">Sukhwani Builders, Pune</p>
+                  <div class="stars">★★★★☆</div>
+                  <p class="text">
+                    From the initial consultation to the final reveal, Studio 7 exceeded our expectations. They took our
+                    vague ideas and turned them into a stunning, functional kitchen that we absolutely love. The process
+                    was seamless and enjoyable
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Kapil Kotwal</h5>
+                  <p class="location">Owner - KK Cosmetics, Nashik</p>
+                  <div class="stars">★★★★★</div>
+                  <p class="text">
+                    Studio 7 Interiors delivered exceptional results for our commercial project. Their team expertly
+                    understood our requirements and created a space that is both stylish and functional. The entire
+                    process was efficient and professional.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Anil Chavan</h5>
+                  <p class="location">Sangvi, Pune</p>
+                  <div class="stars">★★★★☆</div>
+                  <p class="text">
+                    We were initially hesitant about overhauling our entire home, but Studio 7 made the process smooth
+                    and exciting. Their innovative approach to design and meticulous planning resulted in a space that
+                    truly feels like our own.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row g-4 text-center">
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Neha Kulkarni</h5>
+                  <p class="location">Baner, Pune</p>
+                  <div class="stars">★★★★★</div>
+                  <p class="text">
+                    We were initially hesitant about overhauling our entire home,
+                    but Studio 7 made the process smooth and exciting. Their innovative
+                    approach to design and meticulous planning resulted in a space that
+                    truly feels like our own. We're thrilled with the outcome!
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Rahul Patil</h5>
+                  <p class="location">Kothrud, Pune</p>
+                  <div class="stars">★★★★☆</div>
+                  <p class="text">
+                    Studio 7 Interiors delivered exceptional results for our commercial project. Their team expertly
+                    understood our requirements and created a space that is both stylish and functional. The entire
+                    process was efficient and professional.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <h5>Anil Chavan</h5>
+                  <p class="location">Nashik</p>
+                  <div class="stars">★★★★★</div>
+                  <p class="text">
+                    We were initially hesitant about overhauling our entire home, but Studio 7 made the process smooth
+                    and exciting. Their innovative approach to design and meticulous planning resulted in a space that
+                    truly feels like our own.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!--for mobile device-->
+      <div id="hcCarouselMobile" class="carousel slide hc-carousel d-block d-md-none" data-bs-ride="carousel">
+
+        <!-- Indicators (dots) -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="3"></button>
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="4"></button>
+          <button type="button" data-bs-target="#hcCarouselMobile" data-bs-slide-to="5"></button>
+        </div>
+
+        <div class="carousel-inner text-center">
+
+          <div class="carousel-item active">
+            <div class="testimonial-card">
+              <h5>Ajinkya Bhosale</h5>
+              <small>Software Engineer</small>
+              <p>From the initial consultation to the final reveal, Studio 7 exceeded our expectations. They took our
+                vague ideas and turned them into a stunning, functional kitchen that we absolutely love. The process was
+                seamless and enjoyable</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <h5>Kapil Kotwal</h5>
+              <small>Business Owner</small>
+              <p>Studio 7 Interiors delivered exceptional results for our commercial project. Their team expertly
+                understood our requirements and created a space that is both stylish and functional. The entire process
+                was efficient and professional.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <h5>Anil Chavan</h5>
+              <small>Project Manager</small>
+              <p>We were initially unsure about redesigning our entire home, but choosing Studio 7 turned out to be the
+                best decision we made. From day one, their team was professional, attentive, and highly creative.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <h5>Rahul Patil</h5>
+              <small>Marketing Head</small>
+              <p>Studio 7 Interiors delivered exceptional results for our commercial project. Their team expertly
+                understood our requirements and created a space that is both stylish and functional. The entire process
+                was efficient and professional.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <h5>Neha Kulkarni</h5>
+              <small>HR Manager</small>
+              <p> We were initially unsure about redesigning our entire home, but choosing Studio 7 turned out to be the
+                best decision we made. From day one, their team was professional, attentive, and highly creative.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <h5>Amit Deshmukh</h5>
+              <small>Startup Founder</small>
+              <p>Studio 7 delivered an outstanding home transformation experience. Their attention to detail, innovative
+                design sense, and commitment to quality are truly commendable.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!--  -->
+
+    </div>
+  </section>
+
+  <!-- happy-customers section end -->
+
+  <!-- Footer Section Start Here -->
+  <footer class="footer-section">
+    <div class="container py-5">
+      <div class="row gy-4">
+
+        <!-- Logo & About Part-->
+        <div class="col-lg-4 col-md-6">
+          <img src="assets/images/studio7-logo.png" alt="Studio 7 Interior Logo" class="footer-logo mb-3">
+          <p class="footer-about">
+            We are your trusted partner in transforming spaces into captivating works of art.
+            With a passion for interior design, we are here to turn your dream spaces into reality.
+          </p>
+        </div>
+
+        <!-- Navigation Part -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Residential Projects</a></li>
+            <li><a href="#">Commercial Projects</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Extra Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title no-line">&nbsp;</h5>
+          <ul class="footer-links">
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Faqs</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Contact Info</h5>
+
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              Meghalaya Society, Office no. 101A,<br>
+              Lane no. 7, Dhanukar Colony,<br>
+              Kothrud, Pune - 411038
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              +91 982 219 3456
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              studio7baner@gmail.com
+            </li>
+          </ul>
+        </div>
+
+        <!-- Map Part-->
+        <div class="col-lg-2 col-md-12">
+          <h5 class="footer-title">Locate Us</h5>
+          <div class="footer-map">
+            <iframe
+            src="https://www.google.com/maps?q=Studio%207%20Interior%20Designers%20Pune&output=embed"
+            loading="lazy">
+          </iframe> 
+         
+         </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+
+        <p class="mb-0">© 2026 Copyright - All Rights Reserved.</p>
+
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram insta-icon" class=" insta-icon"></i></a>
+          <a href="https://www.linkedin.com/company/studio-7-interior/"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+
+        <p class="mb-0">
+          Designed & Developed By <span>Midbrains Technologies</span>
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!--  Footer Section End Here -->
+
+  <!-- Javscript cdn -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  
+</body>
+
+</html>
